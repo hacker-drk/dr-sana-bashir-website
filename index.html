@@ -650,9 +650,25 @@
       }, 900);
     });
 
-    // Handle appointment form submission
+    // Handle appointment form submission -> Send to WhatsApp
     document.getElementById('bookingForm').addEventListener('submit', function (e) {
       e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const phone = document.getElementById('patientPhone').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const date = document.getElementById('visitDate').value;
+
+      // Replace 923000000000 with Dr. Sana Bashir's actual WhatsApp number (with country code, no +)
+      const whatsappNumber = '923000000000';
+      const message =
+        `Assalam-o-Alaikum Dr. Sana Bashir,%0A%0A` +
+        `I would like to book an appointment:%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Service:* ${encodeURIComponent(service)}%0A` +
+        `*Preferred Date:* ${encodeURIComponent(date)}`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
       document.getElementById('formSuccess').style.display = 'block';
       this.reset();
     });
