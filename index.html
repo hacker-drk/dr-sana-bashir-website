@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sana Bashir | Consultant Gynecologist & Obstetrician</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfaf8;
+      --surface: #ffffff;
+      --primary: #8c3b52;
+      --primary-dark: #6d2a3d;
+      --primary-soft: #f7ebef;
+      --accent: #d4a373;
+      --text: #2b2124;
+      --muted: #6e5f63;
+      --border: #eee2e6;
+      --shadow: 0 14px 40px rgba(140, 59, 82, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Preloader / Loading Screen */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--primary-soft) 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-emblem {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .loader-emblem::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: var(--primary);
+      border-right-color: var(--accent);
+      animation: spin 1.1s linear infinite;
+    }
+
+    .loader-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .loader-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(140, 59, 82, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 72px 24px 84px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .doctor-avatar {
+      width: 100%;
+      height: 270px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #f7ebef 0%, #ead3da 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      color: var(--primary);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .doctor-avatar svg {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-card .role {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .clinic-hours {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.35rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Appointment Section */
+    .appointment-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 28px;
+      padding: 48px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .appointment-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .appointment-box p {
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .booking-form {
+      background: var(--surface);
+      color: var(--text);
+      padding: 28px;
+      border-radius: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .booking-form input,
+    .booking-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .form-success {
+      display: none;
+      background: #e8f6ee;
+      color: #1c6b3d;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero, .appointment-box {
+        grid-template-columns: 1fr;
+      }
+      .appointment-box {
+        padding: 32px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="preloader" aria-label="Loading">
+    <div class="loader-emblem">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8c3b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7-4.35-9-9.5C1.5 7.5 4.5 4 8.2 4c2 0 3.3 1 3.8 2 .5-1 1.8-2 3.8-2C19.5 4 22.5 7.5 21 11.5 19 16.65 12 21 12 21z"/>
+      </svg>
+    </div>
+    <div class="loader-name">Dr. Sana Bashir</div>
+    <div class="loader-sub">Gynecologist &amp; Obstetrician</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">S</div>
+        <div class="brand-text">
+          <strong>Dr. Sana Bashir</strong>
+          <span>Gynecology &amp; Women's Health</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#appointment">Contact</a>
+      </nav>
+      <a href="#appointment" class="btn btn-primary">Book Appointment</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <div class="badge">Compassionate Women's Healthcare</div>
+        <h1>Expert Care for Every Stage of <span>Womanhood</span></h1>
+        <p>
+          Dr. Sana Bashir provides personalized, evidence-based gynecological and obstetric care in a warm, respectful, and confidential environment.
+        </p>
+        <div class="hero-actions">
+          <a href="#appointment" class="btn btn-primary">Schedule a Consultation</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>10+</strong>
+            <span>Years Experience</span>
+          </div>
+          <div class="stat">
+            <strong>5,000+</strong>
+            <span>Happy Patients</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>Maternity Support</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="doctor-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/>
+            <path d="M4 20a8 8 0 0 1 16 0"/>
+            <path d="M18 8h4m-2-2v4"/>
+          </svg>
+          <strong>MBBS, FCPS (Gynecology &amp; Obstetrics)</strong>
+          <span style="font-size: 0.85rem; margin-top: 4px;">Specialist in Maternal &amp; Women's Health</span>
+        </div>
+        <h3>Dr. Sana Bashir</h3>
+        <div class="role">Consultant Gynecologist &amp; Obstetrician</div>
+        <div class="clinic-hours">
+          <span>Mon – Sat</span>
+          <strong>4:00 PM – 9:00 PM</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-header">
+        <h2>Specialized Medical Services</h2>
+        <p>Comprehensive care tailored to your health, comfort, and peace of mind.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">&#10084;</div>
+          <h3>Antenatal &amp; Pregnancy Care</h3>
+          <p>Complete prenatal checkups, fetal monitoring, and safe delivery planning for mother and baby.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#9733;</div>
+          <h3>High-Risk Obstetrics</h3>
+          <p>Dedicated management for gestational diabetes, hypertension, and complex pregnancies.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#10022;</div>
+          <h3>PCOS &amp; Hormonal Health</h3>
+          <p>Diagnosis and long-term care for PCOS, menstrual irregularities, and endocrine balance.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#9829;</div>
+          <h3>Infertility Consultation</h3>
+          <p>Compassionate fertility evaluations, ovulation tracking, and guided treatment plans.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#10010;</div>
+          <h3>Gynecological Ultrasound</h3>
+          <p>Accurate pelvic and obstetric imaging for timely diagnosis and routine wellness.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#9788;</div>
+          <h3>Postnatal &amp; Wellness Care</h3>
+          <p>Postpartum recovery support, family planning, and preventive women's health screenings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment">
+      <div class="appointment-box">
+        <div>
+          <h2>Book Your Visit with Dr. Sana Bashir</h2>
+          <p>
+            Have a question or need a checkup? Fill out the form and our clinic coordinator will confirm your appointment slot shortly.
+          </p>
+          <ul class="contact-list">
+            <li><strong>Clinic:</strong> Women's Care &amp; Maternity Center</li>
+            <li><strong>Timings:</strong> Monday – Saturday, 4:00 PM – 9:00 PM</li>
+            <li><strong>Emergency:</strong> 24/7 Obstetric On-Call Support</li>
+          </ul>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <input type="text" id="patientName" placeholder="Patient Full Name" required />
+          <input type="tel" id="patientPhone" placeholder="Phone / WhatsApp Number" required />
+          <select id="serviceType" required>
+            <option value="">Select Consultation Type</option>
+            <option value="Antenatal / Pregnancy Checkup">Antenatal / Pregnancy Checkup</option>
+            <option value="Gynecology Consultation">Gynecology Consultation</option>
+            <option value="PCOS / Hormonal Care">PCOS / Hormonal Care</option>
+            <option value="Infertility Consultation">Infertility Consultation</option>
+            <option value="Ultrasound / Follow-up">Ultrasound / Follow-up</option>
+          </select>
+          <input type="date" id="visitDate" required />
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Appointment Request</button>
+          <div class="form-success" id="formSuccess">
+            Thank you! Your appointment request with Dr. Sana Bashir has been received. We will contact you shortly to confirm.
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Dr. Sana Bashir — Consultant Gynecologist &amp; Obstetrician. All rights reserved.
+  </footer>
+
+  <script>
+    // Smoothly hide preloader after initial load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 900);
+    });
+
+    // Handle appointment form submission
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
